@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 作业批改助手
 
-## Getting Started
+AI驱动的作业批改系统，支持图片、PDF、Word格式的作业自动批改和报告生成。
 
-First, run the development server:
+## 技术栈
+
+- **前端**: Next.js 15 + React + Tailwind CSS
+- **后端**: Next.js API Routes
+- **数据库**: Supabase (PostgreSQL)
+- **文件存储**: Supabase Storage
+- **AI**: OpenAI API (gemini-3-pro-preview)
+- **部署**: Cloudflare Pages
+
+## 功能特性
+
+- ✅ 批量上传作业文件（PNG/JPG/PDF/Word，1-100个文件）
+- ✅ AI自动批改和错题识别
+- ✅ 实时批改进度显示
+- ✅ 生成详细作业报告（正确率、错误率、错题排行）
+- ✅ 错题详情分析（知识点、解题思路、常见错误、教学建议）
+- ⏳ PPT预览和导出功能（开发中）
+
+## 快速开始
+
+### 1. 配置Supabase
+
+1. 访问 [Supabase](https://supabase.com/) 创建新项目
+2. 在SQL Editor中执行 `supabase-schema.sql` 文件中的SQL语句
+3. 在Storage中创建名为 `homework-files` 的公开bucket
+4. 获取项目的URL和anon key
+
+### 2. 配置环境变量
+
+复制 `.env.local` 文件并填入你的配置：
+
+```bash
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=你的supabase项目URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY=你的supabase_anon_key
+
+# OpenAI API (后端使用)
+OPENAI_API_KEY=sk-zxvBuhDzNLpE3oxfWlWsCnsxDsGoqoDHewqYPMbXoWTZ5HYq
+OPENAI_BASE_URL=https://api.linapi.net/v1
+OPENAI_MODEL=gemini-3-pro-preview
+```
+
+### 3. 安装依赖
+
+```bash
+npm install
+```
+
+### 4. 本地开发
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+访问 http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. 部署到Cloudflare Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. 将代码推送到GitHub
+2. 在Cloudflare Pages中连接你的GitHub仓库
+3. 构建设置：
+   - 构建命令: `npm run build`
+   - 输出目录: `.next`
+   - 环境变量: 添加所有 `.env.local` 中的变量
+4. 部署
 
-## Learn More
+## 项目结构
 
-To learn more about Next.js, take a look at the following resources:
+```
+homework-grading/
+├── app/
+│   ├── page.tsx                 # 首页 - 作业上传
+│   ├── progress/[id]/page.tsx   # 批改进度页面
+│   ├── report/[id]/page.tsx     # 作业报告页面 (待开发)
+│   ├── error/[id]/page.tsx      # 错题详情页面 (待开发)
+│   ├── ppt/[id]/page.tsx        # PPT预览页面 (待开发)
+│   └── api/
+│       ├── upload/route.ts      # 文件上传API
+│       ├── grade/route.ts       # AI批改API
+│       └── ppt/route.ts         # PPT生成API (待开发)
+├── lib/
+│   └── supabase.ts              # Supabase客户端
+├── types/
+│   └── index.ts                 # TypeScript类型定义
+└── supabase-schema.sql          # 数据库表结构
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 使用说明
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **上传作业**: 在首页拖拽或点击上传作业文件
+2. **查看进度**: 自动跳转到批改进度页面，实时显示批改状态
+3. **查看报告**: 批改完成后自动跳转到报告页面
+4. **查看错题**: 点击错题可查看详细分析
+5. **导出PPT**: 点击导出按钮生成PPT文件
 
-## Deploy on Vercel
+## 注意事项
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- 确保Supabase Storage bucket设置为公开访问
+- OpenAI API Key已配置在后端，前端无法访问
+- 支持的文件格式：PNG, JPG, PDF, DOCX
+- 单次最多上传100个文件
+- 建议文件大小不超过10MB
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
