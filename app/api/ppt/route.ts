@@ -177,13 +177,13 @@ export async function POST(request: NextRequest) {
       const errorSlide = pptx.addSlide()
       errorSlide.background = { color: 'F6F7F8' }
 
-      // 标题
+      // 标题 - 顶部留白0.45英寸（保持不变）
       errorSlide.addText(`错题${error.rank}：${error.title || '未知题目'}`, {
         x: 0.5,
-        y: 0.3,
-        w: 7.5,
-        h: 0.5,
-        fontSize: 24,
+        y: 0.45,
+        w: 7.3,
+        h: 0.55,
+        fontSize: 20,
         bold: true,
         color: '1F2937'
       })
@@ -191,50 +191,51 @@ export async function POST(request: NextRequest) {
       // 错误率标签
       errorSlide.addShape(pptx.ShapeType.rect, {
         x: 8.2,
-        y: 0.3,
+        y: 0.45,
         w: 1.3,
-        h: 0.5,
+        h: 0.45,
         fill: { color: 'FEF2F2' },
         line: { color: 'EF4444', width: 1 }
       })
       errorSlide.addText(`错误率${(error.errorRate || 0).toFixed(0)}%`, {
         x: 8.2,
-        y: 0.3,
+        y: 0.45,
         w: 1.3,
-        h: 0.5,
-        fontSize: 12,
+        h: 0.45,
+        fontSize: 10,
         bold: true,
         color: 'EF4444',
         align: 'center',
         valign: 'middle'
       })
 
-      let yPos = 1.2
+      let yPos = 1.1
 
       // 题目内容
       errorSlide.addShape(pptx.ShapeType.rect, {
         x: 0.5,
         y: yPos,
         w: 4.5,
-        h: 2,
+        h: 1.25,
         fill: { color: 'F9FAFB' }
       })
       errorSlide.addText('题目内容', {
-        x: 0.7,
-        y: yPos + 0.1,
-        w: 4,
-        h: 0.3,
-        fontSize: 12,
+        x: 0.6,
+        y: yPos + 0.06,
+        w: 4.3,
+        h: 0.2,
+        fontSize: 9,
         color: '6B7280'
       })
       errorSlide.addText(error.content || '题目内容未识别', {
-        x: 0.7,
-        y: yPos + 0.5,
-        w: 4,
-        h: 1.4,
-        fontSize: 14,
+        x: 0.6,
+        y: yPos + 0.28,
+        w: 4.3,
+        h: 0.9,
+        fontSize: 10,
         color: '1F2937',
-        valign: 'top'
+        valign: 'top',
+        wrap: true
       })
 
       // 正确答案
@@ -242,55 +243,58 @@ export async function POST(request: NextRequest) {
         x: 5.2,
         y: yPos,
         w: 4.3,
-        h: 2,
+        h: 1.25,
         fill: { color: 'F0FDF4' }
       })
       errorSlide.addText('正确答案', {
-        x: 5.4,
-        y: yPos + 0.1,
-        w: 4,
-        h: 0.3,
-        fontSize: 12,
+        x: 5.3,
+        y: yPos + 0.06,
+        w: 4.1,
+        h: 0.2,
+        fontSize: 9,
         color: '22C55E',
         bold: true
       })
       errorSlide.addText(error.correctAnswer || '答案未提供', {
-        x: 5.4,
-        y: yPos + 0.5,
-        w: 4,
-        h: 1.4,
-        fontSize: 16,
+        x: 5.3,
+        y: yPos + 0.28,
+        w: 4.1,
+        h: 0.9,
+        fontSize: 12,
         bold: true,
         color: '166534',
-        valign: 'top'
+        valign: 'top',
+        wrap: true
       })
 
-      yPos += 2.3
+      yPos += 1.35
 
       // 知识点
       errorSlide.addShape(pptx.ShapeType.rect, {
         x: 0.5,
         y: yPos,
         w: 4.5,
-        h: 1.2,
+        h: 1.25,
         fill: { color: 'EEF2FF' }
       })
       errorSlide.addText('知识点', {
-        x: 0.7,
-        y: yPos + 0.1,
-        w: 4,
-        h: 0.3,
-        fontSize: 12,
+        x: 0.6,
+        y: yPos + 0.06,
+        w: 4.3,
+        h: 0.2,
+        fontSize: 9,
         color: '6366F1',
         bold: true
       })
       errorSlide.addText(error.knowledgePoints?.join('、') || '暂无知识点', {
-        x: 0.7,
-        y: yPos + 0.5,
-        w: 4,
-        h: 0.6,
-        fontSize: 13,
-        color: '4338CA'
+        x: 0.6,
+        y: yPos + 0.28,
+        w: 4.3,
+        h: 0.9,
+        fontSize: 9,
+        color: '4338CA',
+        valign: 'top',
+        wrap: true
       })
 
       // 解题思路
@@ -298,80 +302,87 @@ export async function POST(request: NextRequest) {
         x: 5.2,
         y: yPos,
         w: 4.3,
-        h: 1.2,
+        h: 1.25,
         fill: { color: 'FFFBEB' }
       })
       errorSlide.addText('解题思路', {
-        x: 5.4,
-        y: yPos + 0.1,
-        w: 4,
-        h: 0.3,
-        fontSize: 12,
+        x: 5.3,
+        y: yPos + 0.06,
+        w: 4.1,
+        h: 0.2,
+        fontSize: 9,
         color: 'D97706',
         bold: true
       })
       errorSlide.addText(error.solutionMethod || '暂无解题思路', {
-        x: 5.4,
-        y: yPos + 0.5,
-        w: 4,
-        h: 0.6,
-        fontSize: 11,
-        color: '92400E'
+        x: 5.3,
+        y: yPos + 0.28,
+        w: 4.1,
+        h: 0.9,
+        fontSize: 8,
+        color: '92400E',
+        valign: 'top',
+        wrap: true
       })
 
-      yPos += 1.4
+      yPos += 1.35
 
       // 常见错误
       errorSlide.addShape(pptx.ShapeType.rect, {
         x: 0.5,
         y: yPos,
         w: 9,
-        h: 0.8,
+        h: 0.85,
         fill: { color: 'FEF2F2' }
       })
       errorSlide.addText('常见错误', {
-        x: 0.7,
-        y: yPos + 0.1,
-        w: 8.5,
-        h: 0.25,
-        fontSize: 12,
+        x: 0.6,
+        y: yPos + 0.06,
+        w: 8.8,
+        h: 0.18,
+        fontSize: 9,
         color: 'DC2626',
         bold: true
       })
       errorSlide.addText(error.commonErrors?.join('；') || '暂无常见错误分析', {
-        x: 0.7,
-        y: yPos + 0.4,
-        w: 8.5,
-        h: 0.35,
-        fontSize: 11,
-        color: '991B1B'
+        x: 0.6,
+        y: yPos + 0.26,
+        w: 8.8,
+        h: 0.52,
+        fontSize: 8,
+        color: '991B1B',
+        valign: 'top',
+        wrap: true
       })
 
-      // 教学建议（新增）
-      yPos += 1.0
+      yPos += 0.95
+
+      // 教学建议 - 确保底部有足够留白
       errorSlide.addShape(pptx.ShapeType.rect, {
         x: 0.5,
         y: yPos,
         w: 9,
-        h: 0.7,
+        h: 0.95,
         fill: { color: 'FFF7ED' }
       })
       errorSlide.addText('教学建议', {
-        x: 0.7,
-        y: yPos + 0.05,
-        w: 8.5,
-        h: 0.25,
-        fontSize: 12,
+        x: 0.6,
+        y: yPos + 0.06,
+        w: 8.8,
+        h: 0.18,
+        fontSize: 9,
         color: 'EA580C',
         bold: true
       })
       errorSlide.addText(error.teachingSuggestions || '暂无教学建议', {
-        x: 0.7,
-        y: yPos + 0.35,
-        w: 8.5,
-        h: 0.3,
-        fontSize: 11,
-        color: '9A3412'
+        x: 0.6,
+        y: yPos + 0.26,
+        w: 8.8,
+        h: 0.62,
+        fontSize: 8,
+        color: '9A3412',
+        valign: 'top',
+        wrap: true
       })
     })
 
