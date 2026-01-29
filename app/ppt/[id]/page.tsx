@@ -23,6 +23,12 @@ interface Report {
   error_questions: ErrorQuestion[]
 }
 
+interface SlideData {
+  type: 'cover' | 'overview' | 'error'
+  title: string
+  data?: ErrorQuestion
+}
+
 export default function PPTPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter()
   const { id } = use(params)
@@ -83,11 +89,11 @@ export default function PPTPage({ params }: { params: Promise<{ id: string }> })
   }
 
   const totalSlides = 2 + report.error_questions.length // 封面 + 概况 + 错题
-  const slides = [
+  const slides: SlideData[] = [
     { type: 'cover', title: '作业批改报告' },
     { type: 'overview', title: '总体概况' },
     ...report.error_questions.map((q, i) => ({
-      type: 'error',
+      type: 'error' as const,
       title: `错题${i + 1}`,
       data: q
     }))

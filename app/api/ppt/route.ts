@@ -387,9 +387,9 @@ export async function POST(request: NextRequest) {
     })
 
     // 生成PPT
-    const buffer = await pptx.write({ outputType: 'arraybuffer' })
+    const buffer = await pptx.write({ outputType: 'arraybuffer' }) as ArrayBuffer
 
-    return new NextResponse(buffer, {
+    return new NextResponse(new Uint8Array(buffer), {
       headers: {
         'Content-Type': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
         'Content-Disposition': `attachment; filename="homework-report-${batchId}.pptx"`
